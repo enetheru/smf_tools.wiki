@@ -1,0 +1,7 @@
+== examples ==
+* Create a map with only a height and diffuse image
+* Create a  map from a series of images
+* create a map with all options
+* extracting all the images in a map
+* reconstructing the large diffuse image from the smt using the tilemap
+* reconstructing the large diffuse image from the smt using the smf
