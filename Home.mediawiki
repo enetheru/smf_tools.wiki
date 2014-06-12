@@ -1,7 +1,37 @@
 == examples ==
-* Create a map with only a height and diffuse image
-* Create a  map from a series of images
-* create a map with all options
-* extracting all the images in a map
-* reconstructing the large diffuse image from the smt using the tilemap
-* reconstructing the large diffuse image from the smt using the smf
+
+=== mapconv ===
+
+==== Create an smf with only a height and diffuse image ====
+==== Create an smf with all options ====
+==== Extracting all the images in an smf ====
+
+=== tileconv ===
+==== Display Information ====
+When you just want to see information about the the smt<br>
+<code>tileconv -v -i smtFile.smt</code>
+
+==== Construct from a single image ====
+When you have a large image you want to turn into tiles
+
+==== Construct from Image Sequences/Segments ====
+You have rendered out some large terrain into a sequence of images that you want to turn into tiles.<br>
+<code>tileconv --sources=image_{00..07}_{00..07}.jpg --stride 8 -o my_smt</code>
+
+==== Construct from a set of images ====
+When you have a set of images that are tiles that you want to add to an smt
+
+==== Append images as tiles ====
+When you want to add more tiles to an smt
+
+==== Extract - reconstruct ====
+You want to reconstruct the large diffuse image<br>
+There are two ways, giving a tilemap or an smf as a way to piece together the tiles in the correct order.<br>
+<code>tileconv -i smtfile.smt --tilemap tilemap.exr -e -o "outputPrefix"</code><br>
+<code>tileconv -i smtfile.smt --tilemap smfFile.smf -e -o "outputPrefix"</code>
+
+==== Extract - collate ====
+You want to extract the tiles into one large image
+
+==== Extract - individual ====
+you want to extract the tiles into individual images.
