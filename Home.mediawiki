@@ -31,7 +31,8 @@ There are two ways, giving a tilemap or an smf as a way to piece together the ti
 <code>tileconv -i smtfile.smt --tilemap smfFile.smf -e -o "outputPrefix"</code>
 
 ==== Extract - collate ====
-You want to extract the tiles into one large image
+You want to extract the tiles into one large image<br>
+<code>tileconv -i smtFile.smt -e</code>
 
 ==== Extract - individual ====
 you want to extract the tiles into individual images.
