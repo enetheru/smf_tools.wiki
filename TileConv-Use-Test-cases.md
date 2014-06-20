@@ -1,4 +1,4 @@
-[soures] = space separated list of smt files and images.
+[soures] = space separated list of smt files and images.<br>
 [tilemap] = either a UINT image, or an SMF file
 
 * get help information<br>
