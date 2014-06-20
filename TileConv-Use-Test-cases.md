@@ -45,3 +45,6 @@
 
 * I want to extract specific tiles as images<br>
 `tileconv -v --filter 1,2,10,20-30 --separate [sources]`
+
+* I have a large image and I want to split it into smaller images<br>
+`n/a`
