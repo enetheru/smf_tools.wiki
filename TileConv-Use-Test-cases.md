@@ -8,7 +8,8 @@
 `tileconv -v [sources]`
 
 * I have a large image I want to turn into an SMT & tilemap<br>
-`tileconv -v --mapsize=2x2 --collate -o myfile.smt myimage.jpg`
+`tileconv -v -o myfile.smt myimage.jpg`<br>
+Additionally attempt various permutations of --tileres and --mapsize
 
 * I have a set of images that make up a large image and I want an smt & tilemap<br>
 `tileconv -v --mapsize=2x2 --collate -o myfile.smt *.jpg`
