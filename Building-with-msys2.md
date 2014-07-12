@@ -1,40 +1,47 @@
 Thanks to the allegro ppl for giving me half this info when I was struggling
 https://wiki.allegro.cc/index.php?title=Building_with_msys2
 
-Step one, get msys2
+get msys2
 
 http://sourceforge.net/p/msys2/wiki/MSYS2%20installation/
 
-Step two download dependencies using pacman
+open up the MinGW-w64 Win64 shell
+
+Download dependencies using pacman
 
     # pacman -S \
+    > mingw-w64-x86_64-openimageio \
     > mingw-w64-x86_64-toolchain \
     > mingw-w64-x86_64-pkgconf \
     > mingw-w64-x86_64-cmake \
+    > subversion \
     > make \
-    > git \
-    > openimageio
+    > git
 
+download, compile and install libsquish from https://code.google.com/p/libsquish/
 
-FIXME Missing steps here include getting the nvtt sources, building and installing the shared libs. it fails for me when i try it and i havent managed to solve it yet, so stub out the code that depends on it in the CMakeLists.txt's and the header/source files etc. and the rest should compile but its as yet unsolved.
+    # svn checkout http://libsquish.googlecode.com/svn/trunk/ libsquish
+    # mkdir libsquish/build
+    # cd libsquish/build
+    # cmake -G"MSYS Makefiles" \
+    > -DCMAKE_SYSTEM_PREFIX_PATH:PATH=/mingw64/x86_64-w64-mingw32/ \
+    > -DCMAKE_INSTALL_PREFIX:PATH=/mingw64 \
+    > -DBUILD_SHARED_LIBS:BOOL=on \
+    > ../
+    # make install
 
-pull the git repo
+now for some reason the shared dll isnt copied to the install directories, i guess they expect that you will link it statically and i probably should but i'm still new at this so whatevs..
+
+    # cp libquish.dll /mingw64/bin/
+    # cd ~
+
+download, configure and make MapConv
 
     # git clone https://github.com/enetheru/MapConv.git
-
-setup build dir
-
-    # cd MapConv
-    # mkdir build
-    # cd build
-
-Configure build
-
-    # cmake \
-    > -G"MSYS Makefiles" \
+    # mkdir MapConv/build
+    # cd MapConv/build
+    # cmake -G"MSYS Makefiles" \
     > -DCMAKE_SYSTEM_PREFIX_PATH:PATH=/mingw64/x86_64-w64-mingw32/ \
+    > -DCMAKE_INSTALL_PREFIX:PATH=/mingw64
     > ../
-
-Compile
-
-    # make
+    # make install
