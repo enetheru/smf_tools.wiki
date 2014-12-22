@@ -1,6 +1,30 @@
 == examples ==
+=== both ===
+* build map with only height and diffuse
 
-=== mapconv ===
+=== smf_info ===
+* <code>smf_info -v -f filename.smf </code>
+=== smf_cc ===
+=== smf_decc ===
+
+=== smt_info ===
+* <code>smt_info -v -f filename.smt </code>
+=== smt_cc ===
+* split and scale from single image
+* merge split and scale from multiple images
+* merge split and scale from mixed files smt and images
+* collate multiple images
+* collate multiple smt's
+* collate mixed images and smt's
+* collate multiple sources filtered by tilemap
+=== smt_decc ===
+* into one large image using a csv map
+* into one large image using a smf map
+* into one large image sqrt(numTiles)
+* into individual tiles
+* into custom imagesize
+* into custom tiles and custom imagesize
+
 
 ==== Create an smf with only a height and diffuse image ====
 ==== Create an smf with all options ====
