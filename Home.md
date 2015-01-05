@@ -1,4 +1,7 @@
+== smt flow ==
+![](http://i.imgur.com/6H3QIHw.png)
 == examples ==
+
 === both ===
 * build map with only height and diffuse
 
