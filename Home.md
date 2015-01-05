@@ -1,4 +1,5 @@
-== smt flow ==
+
+# smt flow
 ![](http://i.imgur.com/6H3QIHw.png)
 == examples ==
 
