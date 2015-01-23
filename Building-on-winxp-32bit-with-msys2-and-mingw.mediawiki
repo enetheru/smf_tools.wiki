@@ -1,0 +1,68 @@
+= Building on win32 =
+currenty WIP
+Tested on winxp(32bit) for shits and giggles
+
+== Get msys2 ==
+http://sourceforge.net/p/msys2/wiki/MSYS2%20installation/
+
+== Install standard dependencies ==
+# open up the c:\msys2\mingw32_shell
+# copy paste this: <code>pacman -S mingw-w64-i686-{toolchain,pkgconf,cmake} subversion make git</code>
+
+which will install:
+* mingw-w64-i686-toolchain
+* mingw-w64-i686-pkgconf
+* mingw-w64-i686-cmake
+* subversion
+* make
+* git
+
+== Download, compile and install libsquish==
+from: https://code.google.com/p/libsquish/
+
+ svn checkout http://libsquish.googlecode.com/svn/trunk/ libsquish
+ mkdir libsquish/build
+ cd libsquish/build
+ cmake -G"MSYS Makefiles" \
+ -DCMAKE_MAKE_PROGRAM:STRING=mingw32-make \
+ -DCMAKE_SYSTEM_PREFIX_PATH:PATH=/mingw32/i686-w64-mingw32/ \
+ -DCMAKE_INSTALL_PREFIX:PATH=/mingw32 \
+ -DBUILD_SHARED_LIBS:BOOL=on \
+ ../
+ mingw32-make install</code>
+
+now for some reason the shared dll isnt copied to the install directories, i guess they expect that you will link it statically and i probably should but i'm still new at this so whatevs..
+
+ cp libquish.dll /mingw64/bin/
+ cd ~
+
+== Download, compile and install OpenImageIO ==
+
+# get dependencies
+
+ pacman -S mingw-w64-i686-{boost,ilmbase,openexr}
+
+# clone git respository
+
+  mkdir -p ~/git/openimageio
+  cd ~/git/openimageio
+  git clone https://github.com/openimageio/oiio
+
+# patch source to work with msys
+
+ cd oiio
+ patch blah blah
+
+# build source
+
+ mkdir build
+ cd build
+ cmake -G"MSYS Makefiles" \
+ -DCMAKE_MAKE_PROGRAM:STRING=mingw32-make \
+ -DCMAKE_SYSTEM_PREFIX_PATH:PATH=/mingw32/i686-w64-mingw32/ \
+ -DCMAKE_INSTALL_PREFIX:PATH=/mingw32 \
+ -DBUILD_STATIC:BOOL=on \
+ -DSTOP_ON_WARNING:BOOL=no \
+ -DBUILD_TESTING:BOOL=no \
+ ../
+ mingw32-make install
