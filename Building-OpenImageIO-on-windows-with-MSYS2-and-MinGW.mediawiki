@@ -1,0 +1,10 @@
+nothing yet :D 
+flags that i want to use when building oiio
+
+cmake
+* BUILDSTATIC:BOOL=on ?
+* BUILDTESTING:BOOL=off
+* LINKSTATIC:BOOL=on ?
+* OIIO_BUILD_TESTS:BOOL=off
+* OIIO_BUILD_TOOLS:BOOL=off
+* USE_CPP11:BOOL=on
