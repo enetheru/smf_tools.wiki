@@ -9,7 +9,7 @@ In practical terms
 
 The process in-between basically looks at what area of the source reconstructed image to export, copies the data from the relevant input images into a new image, scales it  to the appropriate size, and then exports it.
 
-### the output set may be:
+### the output may be:
 * a single image
 * a set of images, and a map with consecutive numbering
 * a set of images, and a map specifying how to arrange them
@@ -18,7 +18,10 @@ The input image sources can be either smt files or anything that OpenImageIO can
 
 Practical usage scenario's
 --------------------------
-
+* I have a large rendered image I want to turn into an smt for use with smf
+* I have a series of images i want to turn into an smt for use with smf
+* I have an existing smf+smt map and I want to scale it up/down in size
+* I have a tile based map generated from a program like [Tiled](http://www.mapeditor.org/) and I want to turn it into an smf+smt
 
 This may seem silly after reading it, but if the input tiles are 1024x1024 pixels, and the export tiles are 32x32 then it can become a pretty useful way to convert tile based images quickly.
 
