@@ -1,6 +1,6 @@
 smt_convert
 ===========
-smt_convert takes a 'set of images'+ 'a map' on how to arrange the images to form a large image, and converts it to 'set of images'+ 'a map'. wait.. what?
+smt_convert takes a 'set of images'+'a map'(how to arrange the images), and converts it into a 'set of images'+'a map'. wait.. what?
 
 In practical terms
 ------------------
