@@ -81,19 +81,19 @@ smt_convert takes a 'set of images'+'a map'(how to arrange the images), and conv
 
 In practical terms
 ------------------
+The input image sources can be either smt files or anything that OpenImageIO can handle, and the export can be an smt file or tif images.
+
 ### The input may be:
 * a single image, and the map implicitly refers only to the single image.
 * images which make up a large image and the map implicit in that they are arranged consecutively
 * a set of image tiles, and the map a specifying how to arrange them.
-
-The process in-between basically looks at what area of the source reconstructed image to export, copies the data from the relevant input images into a new image, scales it  to the appropriate size, and then exports it.
 
 ### the output may be:
 * a single image
 * a set of images, and a map with consecutive numbering
 * a set of images, and a map specifying how to arrange them
 
-The input image sources can be either smt files or anything that OpenImageIO can handle, and the export can be an smt file or tif images.
+The process in-between basically looks at what area of the source reconstructed image to export, copies the data from the relevant input images into a new image, scales it  to the appropriate size, and then exports it.
 
 Practical usage scenario's
 --------------------------
