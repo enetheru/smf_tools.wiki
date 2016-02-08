@@ -131,6 +131,9 @@ OPTIONS:
                                       smt
 ```
 
+![](http://i.imgur.com/WXNxCJa.jpg)
+![](http://i.imgur.com/2uea4lX.jpg)
+
 smt_repair
 ==========
 I cant remember what this does :|
