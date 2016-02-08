@@ -9,6 +9,9 @@ The engine can practically handle map sizes of upto 32x32(16384x16384 px) and th
 These image sizes are awkward to work with, most of the time applications aren't built to deal with images this size and attempt to put the whole thing in RAM, not to mention make copies for undo levels, effects etc.
 With an RGBA8 image(32 bits per pixel), a 1024x1024 image is 4MB, a 32x32 map image is 1 gig, a 64x64 map is 4 gig, for just 4 channels, rendering apps have so many more passes they can output, so it quickly uses up all the RAM available.
 
+smf_info
+========
+
 smf_cc
 ======
 smf_cc generates an smf file given the input parameters. its pretty simple really. Hopefully in the future it will be completely unnecessary.
@@ -41,6 +44,12 @@ GENERAL OPTIONS:
                           NAME,X,Y,Z,R,S
        --grass=grass.tif  (x*16)x(y*16):1 UINT8 Image to use for grassmap.
 ```
+
+smf_decc
+========
+
+smt_info
+========
 
 smt_convert
 ===========
@@ -97,3 +106,6 @@ OPTIONS:
        --type=[DXT1,RGBA8,USHORT]     default=DXT1, what format to put into the
                                       smt
 ```
+
+smt_repair
+==========
