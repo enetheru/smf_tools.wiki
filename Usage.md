@@ -11,11 +11,18 @@ With an RGBA8 image(32 bits per pixel), a 1024x1024 image is 4MB, a 32x32 map im
 
 smf_info
 ========
+Is used primarily to test whether an smf file is valid, and to output information about the file.
+```
+USAGE: smf_info <smf file> 
+  eg. 'smf_info myfile.smf'
+
+  -h,  --help   Print usage and exit.
+  -q,  --quiet  Supress output, except warnings and errors
+```
 
 smf_cc
 ======
 smf_cc generates an smf file given the input parameters. its pretty simple really. Hopefully in the future it will be completely unnecessary.
-
 ```
 USAGE: smf_cc [options] [smt1 ... smtn]
 
@@ -47,9 +54,26 @@ GENERAL OPTIONS:
 
 smf_decc
 ========
+Extracts all the information from the file into human readable, or application editable files.
+```
+USAGE: smf_decc <smf file>
+  eg. 'smf_decc myfile.smf'
+
+  -h,  --help     Print usage and exit.
+  -v,  --verbose  MOAR output.
+  -q,  --quiet    Supress Output.
+```
 
 smt_info
 ========
+Is used primarily to test whether an smt file is valid, and to output information about the file.
+```
+USAGE: smtinfo <smt file> 
+  eg. 'smtinfo myfile.smt'
+
+  -h,  --help   Print usage and exit.
+  -q,  --quiet  Supress output, except warnings and errors
+```
 
 smt_convert
 ===========
@@ -109,3 +133,19 @@ OPTIONS:
 
 smt_repair
 ==========
+I cant remember what this does :|
+```
+USAGE: smt_cc [options] [source files] 
+  eg. 'smt_cc -v -f mysmt.smt *.jpg'
+
+GENERAL OPTIONS:
+  -h,  --help               Print usage and exit.
+  -v,  --verbose            Print extra information.
+  -q,  --quiet              Supress output.
+  -f,  --force              overwrite existing files.
+  -f,  --file=filename.smt  file to operate on, will be created if it doesnt
+                            exist.
+
+EXAMPLES:
+  smt_cc 
+```
