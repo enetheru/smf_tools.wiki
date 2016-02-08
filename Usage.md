@@ -1,0 +1,20 @@
+smt_convert takes a set of tiles, and a map to where to place the tiles and converts it into another set of tiles and a map for where to place the tiles.
+
+This may seem silly after reading it, but if the input tiles are 1024x1024 pixels, and the export tiles are 32x32 then it can become a pretty useful way to convert tile based images quickly.
+
+Working with huge images eg 10kx10k upwards is pretty painful, so being able to process these piecemeal is pretty handy.
+
+the spring engine internally works with 1024x1024 patches of diffuse texture, a map of 2x2 size = diffuse of 1024x1024
+
+the engine can typically handle map sizes of upto 32x32(16384x16384 px) moderately, and 64x64ish(32768x32768 pixels) maximum, some maps can be squeued in the direction of 128x8(131072x8192 pixels) etc.
+
+these image sizes are awkward to work with, and typically are outputted by renderers like world machine and blender etc. most of the time though applications aren't built to deal with images this size and attempt to put the whole image in RAM.
+with RGBA8, that's 32 bits per pixel, a 1024x1024 image is 4MB, a 32x32 map image is 1 gig, a 64x64 map is 4 gig, for just 4 channels, rendering apps have so many more passes they can output, so it quickly uses up all the RAM available.
+
+working with portions of an image, is much easier.
+
+typical/standard usage patterns
+* huge exact size images
+* same as above but taking advantage of scaling
+* tile based images(usually exported from an application)
+* consolidating from multiple tile sources
