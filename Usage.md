@@ -1,4 +1,9 @@
-smt_convert takes a set of tiles, and a map to where to place the tiles and converts it into another set of tiles and a map for where to place the tiles.
+smt_convert takes a 'set of images'+ 'a map' on how to arrange the images to form a large image, and converts it to 'set of images'+ 'a map'. wait.. what?
+
+In practical terms:
+* the input set may be a single image, and the map implicitly refers only to the single image.
+* the input set may be images which make up a large image and the map implicit in that they are arranged consecutively
+* the input set may be a set of tiles, and the map a description of how to arrange them.
 
 This may seem silly after reading it, but if the input tiles are 1024x1024 pixels, and the export tiles are 32x32 then it can become a pretty useful way to convert tile based images quickly.
 
